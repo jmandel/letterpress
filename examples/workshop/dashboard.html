@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterpress • Reading the spaces</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7ef;color:#12354a;font:16px/1.45 system-ui}main{max-width:1240px;margin:auto;padding:32px 4%}header{border-top:5px solid;padding-top:14px}small{font-size:12px;font-weight:750;letter-spacing:.13em;color:#8c4a22}h1,h2{font-family:Georgia,serif;line-height:1.06;margin:.3em 0}h1{font-size:clamp(34px,4vw,54px)}h2{font-size:30px}p{max-width:850px;margin:8px 0 16px}nav{display:flex;flex-wrap:wrap;gap:7px;margin:15px 0}button,select{font:inherit;color:inherit;border:1px solid #a9b5b5;border-radius:6px;background:transparent;padding:6px 13px;cursor:pointer}button[aria-pressed=true],button:hover{background:#143a4c;color:white}#explain,.hint{font-size:14px;color:#426070}section{margin:22px 0}.row,.axis{display:grid;grid-template-columns:175px 1fr 88px;align-items:center;gap:10px}.row{border-bottom:1px solid #dadbd4;font-size:15px}.row b{display:block}.count{font-size:12px;color:#637579}.med{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.axis{font-size:12px;color:#526873;margin:11px 0 3px}.axis>span:last-child{text-align:right}.scale{display:flex;justify-content:space-between}svg{display:block;width:100%;overflow:visible}.plot{height:63px}.plot path{pointer-events:none}.bar{cursor:pointer;stroke:transparent;stroke-width:8;pointer-events:all}.bar:hover,.bar:focus{fill:#e48b19;opacity:1;outline:none}#pair{display:flex;align-items:center;gap:14px;flex-wrap:wrap}#pair select{font-weight:650}#inspect{background:white;padding:16px;margin:18px 0}#art{max-width:850px;max-height:540px;margin:auto}#tip{position:fixed;z-index:3;pointer-events:none;color:white;background:#142e3c;padding:8px 12px;border-radius:5px;font-size:14px}summary{cursor:pointer;font-weight:bold}details{padding:18px 0;border-top:1px solid #bac7c8}#take{background:#e6eee7;border-left:4px solid teal;padding:12px 18px}#take p{margin:4px 0}#take strong{color:#06615d}
+@media(max-width:650px){main{padding:18px 3%}.row,.axis{grid-template-columns:86px 1fr 48px;gap:6px;font-size:12px}.axis{font-size:10px}.count{font-size:10px}.plot{height:64px}button{font-size:14px;padding:6px 8px}.med{font-size:11px}h2{font-size:24px}}
+</style><main><header><small>LETTERPRESS &nbsp; / &nbsp; PROOF B</small><h1>Reading the spaces</h1>
+<p>Compare the four pieces, then look inside one print. Select a bar to see exactly where those samples fall in the artwork.</p></header>
+<nav id="tabs"></nav><p id="explain"></p>
+<section><h2>Across the prints</h2><div id="works"></div></section>
+<section><div id="pair"><h2>Within the print</h2><select id="choice" aria-label="Choose artwork"></select></div><div id="parts"></div></section>
+<aside id="take"></aside>
+<section><h2>What changed from A to B?</h2><p class="hint">The same samples along the top of the main title and the start of the next row. Both versions use the same sizes and lettering.</p><div id="ab"></div></section>
+<div id="inspect"><b id="caption"></b><p class="hint">Coral marks show the measured gaps or text bands. Pick another bar to replace the selection.</p><svg id="art"></svg></div>
+<details><summary>How the distributions were measured</summary>
+<p>Each observation covers part of a row within a narrow strip of the artwork, usually about 60 pixels wide at the original resolution. Profiles use local ink and paper contrast. Paper texture, perspective, color and blur can affect the photos. Several strips can cross one line, so counts describe coverage and are not independent trials.</p>
+<p>The bars show the percentage of sampled width in each interval. Counts are unweighted. All charts for one measure share a vertical scale. The dark line marks the median. The line below spans the middle 50%. The last bin includes higher values. For the A/B section, the sample is restricted to gaps immediately above or below the title, excluding gaps inside the title. No smoothing was applied.</p>
+<p>Gaps are assigned to the lower band, including gaps within a stack. The sections are horizontal slices named for nearby phrases. Curved refrains, most pictorial elements, page margins and the camera lens are outside the sample. The sunrise uses the detail photograph. Each size is relative to its own print's typical band height.</p>
+<p>Four strips through the title were corrected to keep the bars of the E and portholes inside one band. A narrow piano strip containing sideways text, the pair of gaps interrupted by rules, and a mixed camera strip at the lens were excluded from affected measurements. Some estimates therefore differ slightly from the first study. Photo values are approximate.</p>
+<p>Rotation is a separate design choice. The few quarter-turns and deliberate curves would yield a large spike at zero and little useful information about spacing.</p></details></main><div hidden id="tip"></div>
+<script>
+const D=DATA_HERE;
+const $=id=>document.getElementById(id), names={Submarine:'Submarine B',Piano:'Piano',Camera:'Camera',Sunrise:'Sunrise detail',A:'Submarine A'},colors={Submarine:'#007c77',Piano:'#af512d',Camera:'#4c679b',Sunrise:'#ae7313',A:'#758696'};
+const metrics=[
+['Line spacing',5,0,50,2,'%', 'Clear space as a percentage of the average height of the two surrounding bands. A gap of 20% is one fifth of that height.'],
+['Ink within rows',6,0,100,4,'%', 'Fraction of each individual text band covered by ink. The gaps above and below are excluded.'],
+['Relative size',7,0,4,.16,'×','Band height divided by the median height in that print. At 2× the lettering is twice its usual height.'],
+['Size contrast',8,1,6,.2,'×','Taller band divided by shorter band for two immediate neighbors. A value of 1× means they are equally tall.']];
+let m=0,charts={},peak,unit,lo,hi,step,idx;
+const fmt=v=>Number(v.toFixed(unit==='%'?1:2))+unit;
+
+const items=(key,title,filter=()=>true)=>({key,title,rows:D[key].rows.filter(r=>r[idx]!=null&&filter(r))});
+function draw(){
+ [,idx,lo,hi,step,unit]=metrics[m];$('explain').textContent=metrics[m][6]+' Bars show the share of samples by width. The dark tick marks the median and the underline spans the middle half.';
+ $('tabs').innerHTML=metrics.map(([label],i)=>'<button aria-pressed="'+(i===m)+'" onclick="m='+i+';draw()">'+label+'</button>').join('');
+ let key=$('choice').value;
+ charts={works:['Submarine','Piano','Camera','Sunrise'].map(k=>items(k,names[k])),parts:D[key].labels.map((t,i)=>items(key,t,r=>r[4]===i)),ab:[508,641].flatMap((y,j)=>['A','Submarine'].map(k=>items(k,(j?'Below':'Above')+' title · '+(k==='A'?'A':'B'),r=>Math.abs(r[2]-y)<8)))};
+ $('ab').parentNode.hidden=m!==0;
+ peak=0;
+ for(let c of Object.values(charts).flat()){
+ let vals=[];c.bins=Array.from({length:Math.round((hi-lo)/step)},()=>({rows:[],w:0}));
+ for(let r of c.rows){let w=r[1]-r[0],i=Math.min(c.bins.length-1,Math.floor((r[idx]-lo)/step+1e-7));c.bins[i].rows.push(r);c.bins[i].w+=w;vals.push(...Array(w).fill(r[idx]))}
+ vals.sort((a,b)=>a-b);c.q=[.25,.5,.75].map(p=>{let f=(vals.length-1)*p,l=Math.floor(f);return vals[l]+(vals[Math.ceil(f)]-vals[l])*(f-l)});
+ for(let b of c.bins){b.share=b.w/vals.length;peak=Math.max(peak,b.share)}
+ }
+ peak=Math.ceil(peak*10)/10;
+ $('explain').textContent+=' A full-height bar represents '+Math.round(peak*100)+'% of the sampled width.';
+ for(const [id,cs] of Object.entries(charts)){
+ $(id).innerHTML='<div class="axis"><span>Samples</span><div class="scale">'+Array.from({length:6},(_,i)=>'<span>'+fmt(lo+i*(hi-lo)/5)+(i===5?'+':'')+'</span>').join('')+'</div><span>Median</span></div>'+cs.map((c,i)=>{
+ const X=v=>Math.min(1000,1000*(v-lo)/(hi-lo)),[a,b,d]=c.q.map(X),w=1000/c.bins.length;
+ return '<div class="row"><div><b>'+c.title+'</b><span class="count">n = '+c.rows.length+'</span></div><svg class="plot" viewBox="0 0 1000 67" preserveAspectRatio="none">'+[0,200,400,600,800,1000].map(x=>'<path d="M'+x+' 3v52" stroke="#d8d9d2" stroke-width="1.5"/>').join('')+c.bins.map((bin,j)=>{
+ if(!bin.w)return '';let h=bin.share/peak*50,ref="'"+id+"',"+i+","+j;
+ return '<rect class="bar" tabindex="0" aria-label="'+label(c,j)+'" x="'+(j*w+1)+'" y="'+(55-h)+'" height="'+h+'" width="'+(w-2)+'" fill="'+colors[c.key]+'" onpointermove="tip(event,'+ref+')" onpointerleave="$(\'tip\').hidden=true" onclick="show('+ref+',true)" onkeydown="if(event.key===\'Enter\')show('+ref+',true)"/>'}).join('')+'<path d="M'+a+' 60H'+d+'" stroke="#12354a" stroke-width="3"/><path d="M'+b+' 4V64" stroke="#12354a" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="med">'+fmt(c.q[1])+'</div></div>'}).join('')
+ }
+ $('take').innerHTML='<strong>What to look for</strong><p>'+['The tower has a tight cluster. The closing echoes spread further to the right. Compare this with the piano’s compact title and more open middle verse.','The densest parts of the submarine are in the friends and spoken passages. The closing echoes have less ink even before accounting for the extra space between lines.','The piano’s tallest lettering pulls its distribution to the right. The submarine’s title contains both a very small repeated line and the largest letters in the boat.','The submarine often pairs similar sizes. The sharp jumps occur where the large title sits above a small repeat. The piano has its own cluster of large jumps in the lower passage.'][m]+'</p>';
+ let j=charts.parts[0].bins.map(b=>b.share);show('parts',0,j.indexOf(Math.max(...j)),false);
+}
+function label(c,j){let bin=c.bins[j];return c.title+' · '+fmt(lo+j*step)+(j===c.bins.length-1?'+':' to '+fmt(lo+(j+1)*step))+' · '+bin.rows.length+' samples · '+(bin.share*100).toFixed(1)+'% of width'}
+function tip(e,id,i,j){let t=$('tip');t.hidden=false;t.textContent=label(charts[id][i],j);t.style.left=Math.max(0,Math.min(e.clientX+12,innerWidth-t.offsetWidth-6))+'px';t.style.top=(e.clientY-55)+'px'}
+function show(id,i,j,scroll){
+ let c=charts[id][i],d=D[c.key],svg=$('art');$('tip').hidden=true;$('caption').textContent=names[c.key]+' / '+label(c,j);
+ svg.setAttribute('viewBox','0 0 '+d.width+' '+d.height);
+ svg.innerHTML='<image width="'+d.width+'" height="'+d.height+'" href="'+d.photo+'"/>'+c.bins[j].rows.map(r=>{let top=idx===5?r[2]-r[9]:r[2],bottom=idx===5?r[2]:r[3];if(idx===8){let p=d.rows[d.rows.indexOf(r)-1];top=p[2]}return '<rect x="'+r[0]+'" y="'+top+'" width="'+(r[1]-r[0])+'" height="'+(bottom-top)+'" stroke="#ff4531" stroke-width="3" fill="#ff453166"/>'}).join('');
+ if(scroll)$('inspect').scrollIntoView({block:'center'})
+}
+$('choice').innerHTML=Object.entries(names).map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('');$('choice').onchange=draw;draw();
+</script></html>

@@ -1,0 +1,7 @@
+fonttools
+uharfbuzz
+numpy
+cairosvg
+shapely>=2
+pillow
+scipy

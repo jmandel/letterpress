@@ -1,0 +1,4 @@
+interface:
+  display_name: "Letterpress"
+  short_description: "Compose readable illustrations from real type"
+  default_prompt: "Use $letterpress to compose a hand-set typographic illustration from this manuscript."

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letterpress · Pictures made of type</title>
+<meta name="description" content="Hand-set typography, a guide for coding agents, and four independent letterpress settings of Longfellow’s The Lighthouse.">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:90%;max-width:1160px;background:#f6f3eb;color:#122f40;font:17px/1.5 system-ui,sans-serif}
+header,footer,nav,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}header,footer{padding:21px 0;font-size:15px}
+header strong,.tag{font:bold 13px/1.4 system-ui;text-transform:uppercase;letter-spacing:.14em;color:#a43418}
+section,footer{border-top:1px solid #a3a69f}section{padding:46px 0}
+.hero,.study{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:6%}
+h1,h2,h3{font:normal clamp(54px,6.2vw,90px)/.98 Georgia,serif;letter-spacing:-.045em;margin:0 0 20px}h2{font-size:clamp(36px,4.5vw,58px);margin:10px 0}h3{font-size:30px}
+p{max-width:680px;margin:12px 0 22px}a{color:inherit;text-underline-offset:4px}a:hover{color:#a43418}
+img{display:block;width:100%}figure{margin:0}figcaption{font-size:14px;margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:18px;align-items:center;font-size:15px;font-weight:600}
+.btn{background:#143445;color:white;text-decoration:none;padding:12px 18px}.btn:hover{background:#a43418;color:white}
+.proofs{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:12px}.proofs img{box-shadow:0 3px 9px #132e4018}.proofs a{font-size:14px;text-decoration:none;font-weight:600}
+.proofs span{display:block;margin:0 0 10px}.study{grid-template-columns:1fr 1fr}footer{margin-bottom:22px}
+@media(max-width:780px){.hero,.study,.proofs{grid-template-columns:1fr;gap:26px}.proofs{grid-template-columns:1fr 1fr;gap:18px 12px}section{padding:30px 0}header,nav{font-size:14px;gap:12px}}
+</style></head>
+<body><header><strong>Josh Mandel / Letterpress</strong><nav><a href="skills/letterpress/SKILL.html">Handbook</a><a href="lighthouse-progression.html">Lighthouse report</a><a href="https://github.com/jmandel/letterpress">GitHub ↗</a></nav></header>
+<main><section class="hero"><div><h1>Pictures<br>made of type</h1>
+<p>Look at the lens. It’s the O in KODACHROME. The refrain comes back again and again, long enough to make a camera strap.</p>
+<p>These prints began in Illustrator, one carefully placed letter at a time. Can a coding agent learn to make those choices with real fonts and a few small tools?</p>
+<div class="links"><a class="btn" href="skills/letterpress/SKILL.html">Read the handbook →</a><a href="letterpress.zip" download>Download the skill ↓</a></div></div>
+<figure><a href="examples/workshop/photos/camera.jpg"><img src="assets/camera.jpg" alt="The lyrics of Kodachrome form a camera with a looping strap."></a><figcaption><i>Kodachrome</i> · Original hand-composed letterpress print</figcaption></figure></section>
+<section><div class="tag">The Lighthouse · Henry Wadsworth Longfellow</div>
+<div class="row"><h2>One poem, four settings</h2><a href="lighthouse-progression.html">Read the illustrated report →</a></div>
+<p>Four agents worked independently from the same 179 words. Between trials, we revised the skill. Watch what happens to the light as the instructions change.</p>
+<div class="proofs">
+<a href="lighthouse-progression.html#p1"><span>01 · Words as light</span><img src="assets/lighthouse.png" alt="Widening beams made of words"></a>
+<a href="lighthouse-progression.html#p2"><span>02 · Ink on the block</span><img src="assets/lighthouse-02.png" alt="Alternating bands of vermilion and blue type"></a>
+<a href="lighthouse-progression.html#p3"><span>03 · The extra letters</span><img src="assets/lighthouse-03.png" alt="The O in POINT becomes the lens"></a>
+<a href="lighthouse-progression.html#p4"><span>04 · The reading test</span><img src="assets/lighthouse-04.png" alt="Script lettering framed by a fan of rays"></a>
+</div></section>
+<section class="study"><a href="examples/workshop/B.png"><img loading="lazy" src="examples/workshop/B.png" alt="Yellow Submarine composed in gold type against deep blue"></a>
+<div><div class="tag">Inside the workshop</div><h2>Yellow Submarine</h2><p>How much air belongs between the letters? Compare spacing and scale across the original prints and two submarine proofs. Then try different ways to ink the same block.</p>
+<div class="links"><a href="examples/workshop/distributions.html">Compare distributions</a><a href="examples/workshop/inking.html">Explore inking</a><a href="https://github.com/jmandel/letterpress/tree/main/examples/workshop">Source files ↗</a></div></div></section>
+</main><footer><span>Letterpress · Josh Mandel</span><a href="examples/lighthouse-02/ink/studio.html">Lighthouse inking study →</a><a href="https://github.com/jmandel/letterpress#readme">Installation and sources ↗</a></footer></body></html>
