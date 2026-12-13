@@ -1,10 +1,12 @@
 # Letterpress
 
+**All original letterpress artwork by [Carrie Niziolek (@carrien)](https://github.com/carrien).** Carrie composed *Piano Man*, *Morning Has Broken* and *Kodachrome* by hand in Illustrator for letterpress printing.
+
 [Visit the gallery](https://joshuamandel.com/letterpress/) · [Read the skill](https://joshuamandel.com/letterpress/skills/letterpress/SKILL.html) · [Compare the four lighthouses](https://joshuamandel.com/letterpress/lighthouse-progression.html)
 
-The original letterpress prints were composed by hand in Illustrator. This project explores how a coding agent can compose readable pictures with real font outlines, uniform scaling, rotation and optical adjustments.
+Inspired by Carrie’s prints, this project explores how a coding agent can compose readable pictures with real font outlines, uniform scaling, rotation and optical adjustments.
 
-![Kodachrome, a hand-composed camera made of type](assets/camera.jpg)
+![Kodachrome by Carrie Niziolek, a hand-composed camera made of type](assets/camera.jpg)
 
 ## Install the skill
 
