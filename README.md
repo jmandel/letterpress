@@ -1,6 +1,6 @@
 # Letterpress
 
-[Visit the gallery](https://jmandel.github.io/letterpress/) · [Read the skill](https://jmandel.github.io/letterpress/skills/letterpress/SKILL.html) · [Compare the four lighthouses](https://jmandel.github.io/letterpress/lighthouse-progression.html)
+[Visit the gallery](https://joshuamandel.com/letterpress/) · [Read the skill](https://joshuamandel.com/letterpress/skills/letterpress/SKILL.html) · [Compare the four lighthouses](https://joshuamandel.com/letterpress/lighthouse-progression.html)
 
 The original letterpress prints were composed by hand in Illustrator. This project explores how a coding agent can compose readable pictures with real font outlines, uniform scaling, rotation and optical adjustments.
 
@@ -8,7 +8,7 @@ The original letterpress prints were composed by hand in Illustrator. This proje
 
 ## Install the skill
 
-[Download the skill ZIP](https://jmandel.github.io/letterpress/letterpress.zip) and extract the letterpress folder into ~/.agents/skills/. Alternatively, from a clone of this repository, install a local link.
+[Download the skill ZIP](https://joshuamandel.com/letterpress/letterpress.zip) and extract the letterpress folder into ~/.agents/skills/. Alternatively, from a clone of this repository, install a local link.
 
 ```sh
 mkdir -p ~/.agents/skills
@@ -36,7 +36,7 @@ python example.py
 python spacing.py test.svg
 ```
 
-See the handbook for the full composition workflow. The [distribution explorer](https://jmandel.github.io/letterpress/examples/workshop/distributions.html) and [inking explorer](https://jmandel.github.io/letterpress/examples/workshop/inking.html) open directly in a browser.
+See the handbook for the full composition workflow. The [distribution explorer](https://joshuamandel.com/letterpress/examples/workshop/distributions.html) and [inking explorer](https://joshuamandel.com/letterpress/examples/workshop/inking.html) open directly in a browser.
 
 ## Independent trials
 
